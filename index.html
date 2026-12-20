@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BWP 2027 – Countdown der Tagung</title>
+<style>
+:root{color-scheme:light;--ink:#163c54;--navy:#124564;--muted:#4e626f;--blue:#e8f1f7;--green:#597f34;--rule:#d8e2e8;font:16px/1.5 Arial,Helvetica,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;padding:6px 0;background:#fff}main{max-width:1220px;margin:0 auto}h2,h3,p{margin:0}a{color:inherit}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #33789b;outline-offset:3px}
+
+.timeline{list-style:none;padding:0;margin:0;display:grid;gap:0;position:relative}
+.timeline li{position:relative;display:grid;grid-template-columns:25px minmax(170px,220px) 1fr;gap:10px;align-items:start;padding:13px 15px 13px 8px;border-bottom:1px solid #e1e8ec;min-height:60px;line-height:1.35}
+.timeline li:last-child{border-bottom:0}
+.timeline li::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:2px;background:#cbd9e1;z-index:0}
+.timeline li:first-child::before{top:22px;border-radius:2px}
+.timeline li:last-child::before{bottom:auto;height:23px}
+.dot{position:relative;z-index:1;align-self:start;justify-self:center;display:block;width:12px;height:12px;border:2px solid #6c93a8;background:white;border-radius:50%;margin-top:4px}
+.date{font-size:.89rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35}
+.name{font-weight:600;font-size:.95rem;line-height:1.35}
+.detail{font-size:.84rem;color:var(--muted);margin-top:4px}
+.status{font-size:.76rem;font-weight:600;color:#386b88;margin-top:3px}
+.status:empty{display:none}
+.timeline li[data-state="next"]{background:#e9f2f7;border-radius:5px;border-bottom-color:transparent}
+.timeline li[data-state="next"] .dot{background:#1b638d;border-color:#1b638d;box-shadow:0 0 0 3px #d1e4ee}
+.timeline li[data-state="active"],.timeline li[data-state="today"]{background:#edf5eb;border-radius:5px;border-bottom-color:transparent}
+.timeline li[data-state="active"] .dot,.timeline li[data-state="today"] .dot{background:#557e39;border-color:#557e39}
+.timeline li[data-state="active"] .status,.timeline li[data-state="today"] .status{color:#386231}
+.timeline li[data-state="past"] .dot{background:#dce4e8;border-color:#92a4ae}
+.timeline li[data-state="past"] .date,.timeline li[data-state="past"] .status{color:#62727b}
+.early-status{font-size:.78rem;color:#386231;font-weight:600}
+@media(max-width:620px){.timeline li{grid-template-columns:21px 1fr;gap:3px 9px;padding:11px 9px 11px 5px;min-height:0}.timeline li::before{left:15px}.dot{grid-row:1/3}.date,.content{grid-column:2}.date{font-size:.84rem}.name{font-size:.93rem}}
+</style></head><body><main aria-label="Countdown der Tagung"><ol class="timeline"><li data-start="2027-01-15"><span class="dot" aria-hidden="true"></span><div class="date">15. Januar 2027</div><div class="content"><p class="name">Veröffentlichung des Call for Papers</p><p class="status"></p></div></li><li data-start="2027-02-01"><span class="dot" aria-hidden="true"></span><div class="date">1. Februar 2027</div><div class="content"><p class="name">Öffnung von ConfTool für Einreichungen</p><p class="status"></p></div></li><li data-start="2027-03-15"><span class="dot" aria-hidden="true"></span><div class="date">15. März 2027</div><div class="content"><p class="name">Ende der Einreichungsfrist</p><p class="status"></p></div></li><li data-start="2027-05-01" data-end="2027-07-31"><span class="dot" aria-hidden="true"></span><div class="date">1. Mai bis 31. Juli 2027</div><div class="content"><p class="name">Anmeldung zur Tagung</p><p class="detail">Early Bird bis 31. Mai 2027 <span class="early-status"></span></p><p class="status"></p></div></li><li data-start="2027-05-15"><span class="dot" aria-hidden="true"></span><div class="date">15. Mai 2027</div><div class="content"><p class="name">Ende der Begutachtung</p><p class="status"></p></div></li><li data-start="2027-05-31"><span class="dot" aria-hidden="true"></span><div class="date">31. Mai 2027</div><div class="content"><p class="name">Rückmeldung zur Beitragsannahme</p><p class="status"></p></div></li><li data-start="2027-06-15"><span class="dot" aria-hidden="true"></span><div class="date">15. Juni 2027</div><div class="content"><p class="name">Veröffentlichung des Tagungsprogramms</p><p class="status"></p></div></li><li data-start="2027-09-08" data-end="2027-09-10"><span class="dot" aria-hidden="true"></span><div class="date">8. bis 10. September 2027</div><div class="content"><p class="name">BWP-Tagung in Bamberg</p><p class="status"></p></div></li><li data-start="2027-12-01"><span class="dot" aria-hidden="true"></span><div class="date">1. Dezember 2027</div><div class="content"><p class="name">Einreichung für das Jahrbuch 2028</p><p class="status"></p></div></li></ol></main>
+<script>
+(function(){
+ function todayBerlin(){
+   const p=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return v.year+'-'+v.month+'-'+v.day;
+ }
+ function update(){
+   const today=todayBerlin(),items=[...document.querySelectorAll('.timeline li')];
+   const milestones=[];
+   items.forEach(li=>{
+     const {start,end}=li.dataset;
+     if(start>today) milestones.push(start);
+     if(end&&end>today) milestones.push(end);
+     if(li.querySelector('.early-status')&&'2027-05-31'>today) milestones.push('2027-05-31');
+   });
+   const nextDate=milestones.sort()[0];
+   items.forEach(li=>{
+     const {start,end}=li.dataset; let state='future',label='';
+     if(today>(end||start)){state='past';label='Termin vergangen';}
+     else if(end&&today>=start&&today<=end){
+       state='active';label='Zeitraum läuft';
+       if(today===end) label='Zeitraum endet heute';
+       else if(li.querySelector('.early-status')&&today==='2027-05-31') label='Zeitraum läuft · Early Bird endet heute';
+       else if(li.querySelector('.early-status')&&nextDate==='2027-05-31') label='Zeitraum läuft · nächste Frist: Early Bird';
+       else if(nextDate===end) label='Zeitraum läuft · nächster Termin: Ende des Zeitraums';
+     }
+     else if(today===start){state='today';label='Heute';}
+     else if(start===nextDate){state='next';label='Nächster Termin';}
+     li.dataset.state=state;li.querySelector('.status').textContent=label;
+     const early=li.querySelector('.early-status');
+     if(early){early.textContent=today>='2027-05-01'&&today<='2027-05-31'?'· Early Bird läuft':today>'2027-05-31'?'· beendet':'';}
+   });
+ }
+ update();setInterval(update,60000);
+})();
+</script>
+<script src="https://www.uni-bamberg.de/_frontend/static/iframeResizer.contentWindow.min.js"></script>
+</body></html>
